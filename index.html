@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fagvalg – planlegging og vedtak</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f5f8;--card:#fff;--ink:#16202c;--mute:#5d6b7c;--line:#d9dfe7;--accent:#16202c;--accent-ink:#fff;
+--R:#1f6fb5;--S:#b8590f;--F:#2a7d5b;--M:#7a47b3;--I:#b02f5a;--L:#5d6b7c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#19212b;--ink:#e8edf3;--mute:#93a1b2;--line:#2c3744;--accent:#e8edf3;--accent-ink:#10151c;
+--R:#5aa7ee;--S:#f0924a;--F:#4cc08f;--M:#b98af0;--I:#f07aa2;--L:#93a1b2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#19212b;--ink:#e8edf3;--mute:#93a1b2;--line:#2c3744;--accent:#e8edf3;--accent-ink:#10151c;--R:#5aa7ee;--S:#f0924a;--F:#4cc08f;--M:#b98af0;--I:#f07aa2;--L:#93a1b2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:20px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:28px;line-height:1.1;margin:0;letter-spacing:-.02em}
+h1 small{display:block;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:10px;font:inherit;font-weight:500;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--R);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;color:var(--mute);font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hint{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--R);border-radius:8px;padding:10px 14px;margin-bottom:16px;color:var(--mute);font-size:14px}
+.hint b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.blk h3{margin:0 0 2px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.blk .sub{color:var(--mute);font-size:12.5px;margin-bottom:10px;min-height:18px}
+.cnt{font-size:12.5px;color:var(--mute);font-weight:600;white-space:nowrap}
+.cnt.full{color:var(--S)}
+.row{display:flex;gap:4px;margin-bottom:5px;align-items:stretch}
+.row select{flex:1;min-width:0;border:1px solid var(--line);border-left:5px solid var(--c,var(--line));border-radius:7px;background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:6px 4px}
+.row select.add{border-style:dashed;color:var(--mute);border-left-color:var(--line)}
+.row .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;padding:0 6px;border-radius:6px}
+.row .x:hover{color:var(--I);background:var(--bg)}
+.fg{margin-bottom:9px}.fg .row{margin-bottom:3px}
+.gl{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute);margin-left:5px}
+.gl b{color:var(--ink)}
+.gin{width:56px;border:1px solid var(--line);border-radius:6px;padding:3px 4px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+.tot{font-weight:600;font-size:13px;background:var(--bg);border-radius:6px;padding:4px 8px;margin-bottom:8px}
+.lvl{margin-bottom:34px}
+.lvl>h2{font-size:22px;margin:0 0 10px;letter-spacing:-.01em;display:flex;gap:12px;align-items:baseline}
+.chip{display:block;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card));border-radius:6px;padding:5px 8px;margin-bottom:5px;font-weight:500;font-size:14px}
+.chip small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.empty{color:var(--mute);font-style:italic;font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:120px}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{color:var(--mute);font-size:12.5px}
+.multi{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.multi b{color:var(--ink)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.note textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:8px;resize:vertical}
+.note-out{white-space:pre-wrap}
+.sign{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:22px;color:var(--mute);font-size:13px}
+.sign div{border-top:1px solid var(--mute);padding-top:4px}
+.maxset{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
+.maxset input{width:56px;border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--card);color:var(--ink);font:inherit}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);padding:9px 16px;border-radius:10px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.hide{display:none!important}
+@media print{body{background:#fff;color:#000}.noprint{display:none!important}.wrap{padding:0}.lvl{break-inside:avoid}.blk,.stat,.note{border-color:#bbb}:root{--card:#fff;--bg:#fff;--ink:#000;--mute:#444}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>Fagvalg – tilbud per blokk<small id="ttl">Planlegg fagtilbudet i hver blokk</small></h1>
+ <div class="bar noprint">
+  <div class="seg" role="group" aria-label="Visning">
+   <button id="vEdit" aria-pressed="true">Sett sammen</button>
+   <button id="vPres" aria-pressed="false">Ledergruppen</button>
+  </div>
+  <span class="cnt" id="sync">Lagres kun lokalt</span>
+  <button class="btn hide" id="bLogin">Logg inn for å dele</button>
+  <button class="btn" id="bPrint">Last ned for utskrift / PDF</button>
+ </div>
+</header>
+<div class="legend" id="legend"></div>
+
+<section id="edit">
+ <div class="bar noprint" style="justify-content:space-between;margin-bottom:12px">
+  <div class="seg" role="group" aria-label="Trinn">
+   <button id="tV2" aria-pressed="true">Vg2</button>
+   <button id="tV3" aria-pressed="false">Vg3</button>
+  </div>
+  <div class="bar">
+   <label class="maxset">Maks fag per blokk <input type="number" id="max" min="1" max="30"></label>
+   <label class="maxset">Elever per gruppe <input type="number" id="size" min="1" max="60"></label>
+   <button class="btn" id="bLoad">Fyll inn dagens tilbud</button>
+   <button class="btn" id="bClear">Tøm trinnet</button>
+  </div>
+ </div>
+ <div class="hint" id="hint"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="pres" class="hide"></section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="firebase-config.js"></script>
+<script>if(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!window.claude)window.FBP=new Promise(r=>{window.__fbResolve=r});</script>
+<script>
+const PO={R:"Realfag",S:"Språk, samfunn og økonomi (SSØ)",F:"Felles matematikk",M:"Medier og kommunikasjon (MK)",I:"Idrett",L:"Fremmedspråk"};
+const D={
+v2:[["R1","F","5 uketimer"],["2P","F","3 uketimer. Gir ikke matematikk i Vg3."],["Matematikk/statistikk","F"],["Matematikk/økonomi","F"],
+["Fysikk 1","R"],["Biologi 1","R"],["Kjemi 1","R"],["Geofag 1","R"],
+["Markedsføring og ledelse 1","S"],["Markedsføring og ledelse 2","S","Kun topplinjen"],["Rettslære 1","S"],["Økonomistyring","S"],["Psykologi 1","S"],["Engelsk 1","S"],["Sosiologi og sosialantropologi","S"],["Historie og filosofi 1","S"],["Samfunnsøkonomi 1","S"],["Entreprenørskap og bedriftsutv. 1","S"],
+["Bilde","M"],["Lyd","M"],["Tysk","L"],["Fransk","L"],["Spansk","L"]],
+v3:[["Matematikk R2","F","Bygger på R1"],["Matematikk S2","F","Bygger på S1"],["Matematikk/statistikk","F"],["Matematikk/økonomi","F"],
+["Fysikk 2","R"],["Kjemi 2","R"],["Geofag 2*","R"],["Biologi 2*","R"],["Informasjonsteknologi 2*","R"],
+["Psykologi 2*","S"],["Rettslære 2*","S"],["Entreprenørskap og bedriftsutvikling 2*","S"],["Politikk og menneskerettigheter*","S"],["Historie og filosofi 2","S"],["Økonomi og ledelse*","S"],["Markedsføring og ledelse 2","S"],["Sosialkunnskap*","S"],["Engelsk 2","S"],["Spansk 3","S","Snakk med språklærer"],["Tysk nivå 3","S","Nettskolen"],["Fransk nivå 3","S","Nettskolen"],
+["Tekst","M"],["Grafisk design","M"],["Breddeidrett 1","I"]]
+};
+const CUR={
+v2:[["R1","2P"],["Fysikk 1","Biologi 1","Kjemi 1","Markedsføring og ledelse 1","Rettslære 1","Økonomistyring","Psykologi 1"],["Biologi 1","Geofag 1","Fysikk 1","Markedsføring og ledelse 1","Markedsføring og ledelse 2","Engelsk 1","Sosiologi og sosialantropologi","Psykologi 1","Historie og filosofi 1","Bilde","Lyd"],["Kjemi 1","Geofag 1","Samfunnsøkonomi 1","Psykologi 1","Rettslære 1","Entreprenørskap og bedriftsutv. 1","Sosiologi og sosialantropologi"],["Tysk","Fransk","Spansk"]],
+v3:[["Matematikk R2","Matematikk S2","Psykologi 2*","Rettslære 2*"],["Fysikk 2","Geofag 2*","Biologi 2*","Entreprenørskap og bedriftsutvikling 2*","Politikk og menneskerettigheter*","Psykologi 2*","Historie og filosofi 2"],["Biologi 2*","Informasjonsteknologi 2*","Økonomi og ledelse*","Markedsføring og ledelse 2","Sosialkunnskap*","Spansk 3","Tekst","Grafisk design","v2|Biologi 1","v2|Fysikk 1","v2|Geofag 1","v2|Markedsføring og ledelse 1","v2|Engelsk 1","v2|Sosiologi og sosialantropologi","v2|Historie og filosofi 1"],["Kjemi 2","Fysikk 2","Geofag 2*","Breddeidrett 1","Rettslære 2*","Økonomi og ledelse*","Engelsk 2","Politikk og menneskerettigheter*"],["Tysk nivå 3","Fransk nivå 3"]]
+};
+const TITLES={
+v2:[["Blokk 1","Matematikk – alle velger ett fag"],["Blokk 2","Alle velger ett fag"],["Blokk 3","Åpen blokk – også fag fra MK/studiespes."],["Blokk 4","Alle velger ett fag"],["Blokk 5","Fremmedspråk fra Vg1"]],
+v3:[["Blokk 1",""],["Blokk 2",""],["Blokk 3","Felles med Vg2 og MK"],["Blokk 4",""],["Blokk 5","Fransk/tysk via nettskolen"]]};
+const LV={v2:"Vg2",v3:"Vg3"};
+const CAT={};
+for(const l of ["v2","v3"])for(const [n,p,i] of D[l])CAT[l+"|"+n]={n,p,i:i||"",l};
+const KEY="fagvalg-v1";
+let S={max:10,size:30,v2:[[],[],[],[],[]],v3:[[],[],[],[],[]],gs:{v2:[[],[],[],[],[]],v3:[[],[],[],[],[]]},note:""};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.v2&&o.v3)S=Object.assign(S,o)}}catch(e){}
+let lvl="v2",mode="edit";
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let pcol=null,RO=false,seeded=false,nt=null;
+const setSync=s=>{const e=$("sync");if(e)e.textContent=s==="live"?"Delt – endringer vises live":s==="ro"?"Delt – kun lesetilgang":"Lagres kun lokalt"};
+const gt={};const lastEdit={};
+const SZ=()=>S.size||30;
+const g=(l,b,i)=>+((S.gs[l][b]||[])[i])||0;
+const blkGroups=(l,b)=>S[l][b].reduce((s,_,i)=>s+g(l,b,i),0);
+const lvlGroups=l=>S[l].reduce((s,_,b)=>s+blkGroups(l,b),0);
+const totTxt=(l,b)=>{const n=blkGroups(l,b);return n+(n===1?" gruppe":" grupper")+" · "+n*SZ()+" plasser"};
+const grpTxt=(l,b,i)=>{const n=g(l,b,i);return n?n+(n===1?" gruppe":" grupper")+" · "+n*SZ()+" plasser":"Antall grupper ikke satt"};
+const addId=(l,b,id)=>{S[l][b].push(id);(S.gs[l][b]=S.gs[l][b]||[])[S[l][b].length-1]=0};
+const rmId=(l,b,i)=>{S[l][b].splice(i,1);if(S.gs[l][b])S.gs[l][b].splice(i,1)};
+const persist=(l,b)=>{save();lastEdit[l+"-"+b]=Date.now();if(pcol&&!RO)pcol.doc(l+"-"+b).set({ids:S[l][b],gs:S[l][b].map((_,i)=>g(l,b,i))}).catch(()=>setSync("local"))};
+const persistLvl=l=>{for(let b=0;b<5;b++)persist(l,b)};
+const persistMeta=()=>{save();if(pcol&&!RO)pcol.doc("meta").set({max:S.max,size:S.size,note:S.note||""}).catch(()=>{})};
+async function initDb(){
+  try{
+    if(window.claude&&claude.use){
+      const db=await claude.use("db");if(!db)return;
+      const u=await claude.use("user");
+      if(u){const w=await u.can("data.write");RO=(w===false)}
+      pcol=db.collection("plan");
+    }else if(window.FBP){
+      pcol=await Promise.race([window.FBP,new Promise(r=>setTimeout(()=>r(null),15000))]);
+      if(!pcol){setSync("local");return}
+    }else return;
+    pcol.onSnapshot(snap=>{
+      if(!snap.docs.length){if(!seeded&&!RO){seeded=true;persistLvl("v2");persistLvl("v3");persistMeta()}setSync(RO?"ro":"live");return}
+      snap.docs.forEach(d=>{
+        const x=d.data()||{};
+        if(d.id==="meta"){if(typeof x.max==="number")S.max=x.max;if(typeof x.size==="number")S.size=x.size;if(typeof x.note==="string"&&document.activeElement!==$("note"))S.note=x.note}
+        else{const m=d.id.match(/^(v[23])-([0-4])$/);if(m&&Array.isArray(x.ids)&&Date.now()-(lastEdit[d.id]||0)>2000){const ids=[],gs=[];x.ids.forEach((id,i)=>{if(CAT[id]){ids.push(id);gs.push(+((x.gs||[])[i])||0)}});S[m[1]][+m[2]]=ids;S.gs[m[1]][+m[2]]=gs}}
+      });
+      save();setSync(RO?"ro":"live");
+      if(mode==="edit"){if(!(document.activeElement&&document.activeElement.classList.contains("gin")))renderEdit()}else if(document.activeElement!==$("note"))renderPres();
+    },err=>{setSync("local");toast("Ingen tilgang til den delte databasen")});
+  }catch(e){}
+}
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)};
+const col=id=>"var(--"+CAT[id].p+")";
+const lab=(id,ctx)=>CAT[id].n+(ctx==="v3"&&CAT[id].l==="v2"?" (Vg2)":"");
+const opts=(l,b)=>{const ids=D[l].map(x=>l+"|"+x[0]);if(l==="v3"&&b===2)D.v2.forEach(x=>ids.push("v2|"+x[0]));return ids};
+
+$("legend").innerHTML=Object.keys(PO).map(k=>`<span><i style="background:var(--${k})"></i>${PO[k]}</span>`).join("");
+
+function selHTML(l,b,i,cur){
+  const taken=S[l][b];
+  const groups={};
+  opts(l,b).forEach(id=>{const c=CAT[id];const g=(c.l!==l?"Fag fra Vg2: ":"")+PO[c.p];(groups[g]=groups[g]||[]).push(id)});
+  let h=cur?"":`<option value="">+ Legg til fag …</option>`;
+  for(const g in groups){h+=`<optgroup label="${g}">`+groups[g].map(id=>`<option value="${id}"${id===cur?" selected":""}${taken.includes(id)&&id!==cur?" disabled":""}>${lab(id,l)}</option>`).join("")+`</optgroup>`}
+  return `<select class="${cur?"":"add"}" data-l="${l}" data-b="${b}" data-i="${i}" style="--c:${cur?col(cur):"var(--line)"}" aria-label="Fag i blokk ${b+1}">${h}</select>`;
+}
+function renderEdit(){
+  $("max").value=S.max;$("size").value=SZ();
+  $("ttl").textContent="Sett sammen tilbudet for "+LV[lvl];
+  $("hint").innerHTML=lvl==="v2"
+   ?"<b>Vg2:</b> hver elev velger ett fag per blokk. I blokk 3 kan MK og studiespesialisering bytte fag med hverandre. I blokk 5 velger eleven språket fra Vg1."
+   :"<b>Vg3:</b> eleven velger fag i 3 av 5 blokker, og to av dem må bygge på programfag fra Vg2. Blokk 3 er felles med Vg2/MK, så Vg2-fag kan velges der. Stjerne (*) markerer stjernefag.";
+  $("grid").innerHTML=S[lvl].map((arr,b)=>{
+    const full=arr.length>=S.max;
+    return `<div class="blk"><h3>${TITLES[lvl][b][0]}<span class="cnt${full?" full":""}">${arr.length}/${S.max}</span></h3>
+    <div class="sub">${TITLES[lvl][b][1]}</div>
+    <div class="tot" id="tot-${lvl}-${b}">${totTxt(lvl,b)}</div>
+    ${arr.map((id,i)=>`<div class="fg"><div class="row">${selHTML(lvl,b,i,id)}<button class="x" data-rm="${i}" data-l="${lvl}" data-b="${b}" aria-label="Fjern fag" title="Fjern">×</button></div><div class="gl"><input class="gin" type="number" min="0" max="99" step="1" inputmode="numeric" placeholder="0" value="${g(lvl,b,i)||""}" data-l="${lvl}" data-b="${b}" data-i="${i}" aria-label="Antall grupper"> grupper = <b data-pl>${g(lvl,b,i)*SZ()}</b> plasser</div></div>`).join("")}
+    ${full?"":`<div class="row">${selHTML(lvl,b,-1,"")}</div>`}</div>`}).join("");
+  if(RO)document.querySelectorAll("#edit select,#edit button.x,#edit .btn,#edit input,#max,#size").forEach(e=>e.disabled=true);
+}
+function statsHTML(l){
+  const all=S[l].flat(),uniq=[...new Set(all)];
+  const byPo={};uniq.forEach(id=>{const p=CAT[id].p;byPo[p]=(byPo[p]||0)+1});
+  const blocksOf={};S[l].forEach((a,b)=>a.forEach(id=>(blocksOf[id]=blocksOf[id]||[]).push(b+1)));
+  const multi=Object.keys(blocksOf).filter(id=>blocksOf[id].length>1);
+  return `<div class="stats"><div class="stat"><b>${uniq.length}</b><span>ulike fag</span></div><div class="stat"><b>${all.length}</b><span>fag i blokkene</span></div><div class="stat"><b>${lvlGroups(l)}</b><span>grupper totalt</span></div><div class="stat"><b>${lvlGroups(l)*SZ()}</b><span>elevplasser totalt (alle blokker)</span></div>`+
+   Object.keys(byPo).map(p=>`<div class="stat" style="border-left:5px solid var(--${p})"><b>${byPo[p]}</b><span>${PO[p].replace(/ \(.*\)/,"")}</span></div>`).join("")+`</div>`+
+   (multi.length?`<div class="multi"><b>Fag i flere blokker:</b> ${multi.map(id=>lab(id,l)+" (blokk "+blocksOf[id].join(", ")+")").join(" · ")}</div>`:"");
+}
+function renderPres(){
+  const d=new Date().toLocaleDateString("nb-NO",{day:"numeric",month:"long",year:"numeric"});
+  $("ttl").textContent="Forslag til fagtilbud – til vedtak i ledergruppen · "+d;
+  $("pres").innerHTML=["v2","v3"].map(l=>`<div class="lvl"><h2>${LV[l]}</h2><div class="grid">`+S[l].map((arr,b)=>
+    `<div class="blk"><h3>${TITLES[l][b][0]}<span class="cnt">${arr.length} fag</span></h3><div class="sub">${TITLES[l][b][1]}</div><div class="tot">${totTxt(l,b)}</div>`+
+    (arr.length?arr.map((id,i)=>`<div class="chip" style="--c:${col(id)}">${lab(id,l)}${CAT[id].i?`<small>${CAT[id].i}</small>`:""}<small><b>${grpTxt(l,b,i)}</b></small></div>`).join(""):`<div class="empty">Ingen fag valgt</div>`)+`</div>`).join("")+`</div>`+statsHTML(l)+`</div>`).join("")+
+   `<div class="note"><b>Kommentar til ledergruppen</b><div class="noprint"><textarea id="note" placeholder="Skriv forutsetninger, kapasitet eller spørsmål til vedtak …"></textarea></div><div class="note-out" id="noteOut"></div></div>
+   <div class="sign"><div>Vedtatt dato</div><div>Rektor</div><div>Avdelingsleder</div></div>`;
+  const n=$("note");n.value=S.note||"";n.disabled=RO;$("noteOut").textContent=S.note||"";
+  n.addEventListener("input",()=>{S.note=n.value;$("noteOut").textContent=n.value;save();clearTimeout(nt);nt=setTimeout(persistMeta,700)});
+}
+function setMode(m){
+  mode=m;
+  $("vEdit").setAttribute("aria-pressed",m==="edit");$("vPres").setAttribute("aria-pressed",m==="pres");
+  $("edit").classList.toggle("hide",m!=="edit");$("pres").classList.toggle("hide",m!=="pres");
+  m==="edit"?renderEdit():renderPres();
+}
+function setLvl(l){lvl=l;$("tV2").setAttribute("aria-pressed",l==="v2");$("tV3").setAttribute("aria-pressed",l==="v3");renderEdit()}
+
+$("vEdit").onclick=()=>setMode("edit");$("vPres").onclick=()=>setMode("pres");
+$("tV2").onclick=()=>setLvl("v2");$("tV3").onclick=()=>setLvl("v3");
+$("bPrint").onclick=async()=>{
+  renderPres();
+  const tmp=document.createElement("div");tmp.innerHTML=$("pres").innerHTML;
+  tmp.querySelectorAll(".noprint").forEach(e=>e.remove());
+  const title="Forslag til fagtilbud – til vedtak";
+  const css=document.querySelector("style").textContent;
+  const html=`<!DOCTYPE html><html lang="nb" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>${css}</style></head><body><div class="wrap"><header><h1>${title}<small>${$("ttl").textContent.replace(/^.*· /,"")}</small></h1><div class="bar noprint"><button class="btn pri" onclick="print()">Skriv ut / lagre som PDF</button></div></header><div class="legend">${$("legend").innerHTML}</div>${tmp.innerHTML}</div></body></html>`;
+  if(mode==="edit")renderEdit();
+  try{
+    const dl=(window.claude&&claude.use)?await claude.use("downloads"):null;
+    if(dl){await dl.save({filename:"fagvalg-ledergruppen.html",data:html})}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="fagvalg-ledergruppen.html";document.body.appendChild(a);a.click();a.remove()}
+    toast("Åpne filen og trykk Skriv ut / lagre som PDF");
+  }catch(e){if(!e||e.code!=="declined")toast("Kunne ikke lagre filen")}
+};
+$("max").onchange=e=>{S.max=Math.max(1,Math.min(30,+e.target.value||10));persistMeta();renderEdit()};
+$("bLoad").onclick=()=>{
+  S[lvl]=CUR[lvl].map(a=>a.map(n=>n.includes("|")?n:lvl+"|"+n));S.gs[lvl]=S[lvl].map(a=>a.map(()=>0));
+  const m=Math.max(...S[lvl].map(a=>a.length));
+  if(m>S.max){S.max=m;toast("Maks fag per blokk er økt til "+m+" for å få plass til dagens tilbud")}
+  persistLvl(lvl);persistMeta();renderEdit();
+};
+$("bClear").onclick=()=>{S[lvl]=[[],[],[],[],[]];S.gs[lvl]=[[],[],[],[],[]];persistLvl(lvl);renderEdit()};
+$("grid").addEventListener("change",e=>{
+  const t=e.target;if(t.tagName!=="SELECT")return;
+  const l=t.dataset.l,b=+t.dataset.b,i=+t.dataset.i;
+  if(i<0){if(t.value&&S[l][b].length<S.max)addId(l,b,t.value)}else S[l][b][i]=t.value;
+  persist(l,b);renderEdit();
+});
+$("grid").addEventListener("click",e=>{
+  const t=e.target.closest("[data-rm]");if(!t)return;
+  rmId(t.dataset.l,+t.dataset.b,+t.dataset.rm);persist(t.dataset.l,+t.dataset.b);renderEdit();
+});
+$("size").onchange=e=>{S.size=Math.max(1,Math.min(60,+e.target.value||30));persistMeta();renderEdit()};
+$("grid").addEventListener("input",e=>{
+  const t=e.target;if(!t.classList||!t.classList.contains("gin"))return;
+  const l=t.dataset.l,b=+t.dataset.b,i=+t.dataset.i;
+  (S.gs[l][b]=S.gs[l][b]||[])[i]=Math.max(0,Math.min(99,Math.floor(+t.value)||0));
+  lastEdit[l+"-"+b]=Date.now();
+  t.closest(".fg").querySelector("[data-pl]").textContent=g(l,b,i)*SZ();
+  $("tot-"+l+"-"+b).textContent=totTxt(l,b);
+  clearTimeout(gt[l+b]);gt[l+b]=setTimeout(()=>persist(l,b),500);
+});
+renderEdit();initDb();
+</script>
+<script type="module">
+if(window.FBP){
+  const B="https://www.gstatic.com/firebasejs/10.14.1/";
+  try{
+    const {initializeApp}=await import(B+"firebase-app.js");
+    const {getFirestore,collection,doc,setDoc,onSnapshot}=await import(B+"firebase-firestore.js");
+    const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged}=await import(B+"firebase-auth.js");
+    const app=initializeApp(window.FIREBASE_CONFIG),db=getFirestore(app),auth=getAuth(app);
+    const btn=document.getElementById("bLogin");
+    btn.onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>{});
+    let done=false;
+    onAuthStateChanged(auth,u=>{
+      if(!u){btn.classList.remove("hide");return}
+      btn.classList.add("hide");if(done)return;done=true;
+      const c=collection(db,"plan");
+      window.__fbResolve({
+        doc:id=>({set:d=>setDoc(doc(db,"plan",id),d)}),
+        onSnapshot:(cb,err)=>onSnapshot(c,s=>cb({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()}))}),err)
+      });
+    });
+  }catch(e){window.__fbResolve(null)}
+}
+</script>
+</body>
+</html>
